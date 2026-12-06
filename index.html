@@ -1,0 +1,980 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebStudio — Digital Agency</title>
+<meta name="description" content="Создаём современные сайты для бизнеса. Дизайн, разработка и запуск сайтов под ключ.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f5f4f0;
+    --white: #ffffff;
+    --black: #20201e;
+    --gray: #777771;
+    --line: #deddd7;
+    --accent: #a68b70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 34px;
+    align-items: center;
+    font-size: 13px;
+    color: #55554f;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.lang {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-btn {
+    background: var(--black);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 3px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.contact-btn:hover {
+    background: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    padding: 120px 0 90px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    max-width: 900px;
+    font-weight: 600;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-top: 40px;
+}
+
+.hero-description {
+    max-width: 420px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: var(--gray);
+}
+
+.main-btn {
+    display: inline-block;
+    background: var(--black);
+    color: white;
+    padding: 17px 27px;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* PROJECT PREVIEW */
+
+.preview {
+    padding-bottom: 100px;
+}
+
+.preview img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 16 / 7;
+}
+
+.preview-caption {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 17px;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* SECTIONS */
+
+section:not(.hero):not(.preview) {
+    padding: 95px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 50px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -2px;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.service {
+    background: var(--white);
+    padding: 32px;
+    min-height: 230px;
+    border: 1px solid var(--line);
+    transition: .3s;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.service-number {
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.service h3 {
+    margin: 48px 0 14px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+}
+
+.service p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* PORTFOLIO */
+
+.projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.project img {
+    width: 100%;
+    aspect-ratio: 1.45;
+    object-fit: cover;
+    display: block;
+    transition: .4s;
+}
+
+.project-image {
+    overflow: hidden;
+    background: #e6e2d9;
+}
+
+.project:hover img {
+    transform: scale(1.035);
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+}
+
+.project-info h3 {
+    font-size: 16px;
+}
+
+.project-info p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-text {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about-text p + p {
+    margin-top: 20px;
+}
+
+/* PRICES */
+
+.prices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.price-card {
+    border: 1px solid var(--line);
+    background: white;
+    padding: 30px;
+}
+
+.price-card.featured {
+    background: var(--black);
+    color: white;
+}
+
+.price-card h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.price-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+.price-card.featured p {
+    color: #aaa9a2;
+}
+
+.price-card a {
+    display: block;
+    margin-top: 25px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--line);
+    font-size: 12px;
+}
+
+.price-card.featured a {
+    background: white;
+    color: var(--black);
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #eae8e1;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.contact-description {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1px solid #d5d3cb;
+    background: transparent;
+    padding: 17px;
+    outline: none;
+    color: var(--black);
+    border-radius: 2px;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+form button {
+    background: var(--black);
+    color: white;
+    padding: 17px;
+    border: none;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: var(--accent);
+}
+
+.form-note {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    color: white;
+    padding: 50px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+footer p {
+    color: #aaa9a2;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    header {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+    }
+
+    .hero {
+        padding: 85px 0 65px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: start;
+        gap: 25px;
+    }
+
+    .services, .prices {
+        grid-template-columns: 1fr;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .about, .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .section-top {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .preview img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+
+    <a class="logo" href="#home">WebStudio<span>.</span></a>
+
+    <nav class="nav-links">
+        <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
+        <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
+        <a href="#about" data-ru="О нас" data-en="About">О нас</a>
+        <a href="#prices" data-ru="Цены" data-en="Prices">Цены</a>
+    </nav>
+
+    <div class="nav-right">
+        <button class="lang" id="language">EN</button>
+        <a class="contact-btn" href="#contact"
+           data-ru="Обсудить проект" data-en="Start a project">
+           Обсудить проект
+        </a>
+    </div>
+
+</div>
+</header>
+
+<main>
+
+<div class="container">
+
+<section class="hero" id="home">
+    <div class="eyebrow"
+         data-ru="НЕЗАВИСИМАЯ ВЕБ-СТУДИЯ"
+         data-en="INDEPENDENT DIGITAL STUDIO">
+         НЕЗАВИСИМАЯ ВЕБ-СТУДИЯ
+    </div>
+
+    <h1 data-ru="Создаём сайты, которые помогают бизнесу <span>расти.</span>"
+        data-en="We create websites that help businesses <span>grow.</span>">
+        Создаём сайты, которые помогают бизнесу
+        <span>расти.</span>
+    </h1>
+
+    <div class="hero-bottom">
+        <p class="hero-description"
+           data-ru="Разрабатываем современные сайты для компаний, которым важно первое впечатление, удобство и результат."
+           data-en="We design modern websites for businesses that value first impressions, usability and results.">
+           Разрабатываем современные сайты для компаний,
+           которым важно первое впечатление, удобство и результат.
+        </p>
+
+        <a href="#contact" class="main-btn"
+           data-ru="Обсудить проект ↗"
+           data-en="Discuss a project ↗">
+           Обсудить проект ↗
+        </a>
+    </div>
+</section>
+
+<div class="preview reveal">
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1800"
+         alt="Пример современного веб-дизайна">
+    <div class="preview-caption">
+        <span>WEB DESIGN / DEVELOPMENT</span>
+        <span>INDEPENDENT STUDIO — 2026</span>
+    </div>
+</div>
+
+<section id="services" class="reveal">
+    <div class="section-top">
+        <div>
+            <div class="section-label">01 / WHAT WE DO</div>
+            <h2 data-ru="Наши услуги" data-en="Our services">Наши услуги</h2>
+        </div>
+    </div>
+
+    <div class="services">
+
+        <article class="service">
+            <div class="service-number">01</div>
+            <h3 data-ru="Сайты для бизнеса" data-en="Business websites">Сайты для бизнеса</h3>
+            <p data-ru="Представительство компании в интернете с удобной структурой и современным дизайном."
+               data-en="Professional business websites with clear structure and modern design.">
+               Представительство компании в интернете с удобной структурой и современным дизайном.
+            </p>
+        </article>
+
+        <article class="service">
+            <div class="service-number">02</div>
+            <h3 data-ru="Landing Page" data-en="Landing pages">Landing Page</h3>
+            <p data-ru="Одностраничные сайты для презентации услуг, товаров и привлечения клиентов."
+               data-en="One-page websites to present services and attract customers.">
+               Одностраничные сайты для презентации услуг, товаров и привлечения клиентов.
+            </p>
+        </article>
+
+        <article class="service">
+            <div class="service-number">03</div>
+            <h3 data-ru="Интернет-магазины" data-en="Online stores">Интернет-магазины</h3>
+            <p data-ru="Каталоги товаров, карточки продуктов и удобная структура магазина."
+               data-en="Product catalogs, product pages and convenient online store structure.">
+               Каталоги товаров, карточки продуктов и удобная структура магазина.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section id="projects" class="reveal">
+    <div class="section-top">
+        <div>
+            <div class="section-label">02 / SELECTED WORK</div>
+            <h2 data-ru="Концепты проектов" data-en="Selected concepts">Концепты проектов</h2>
+        </div>
+    </div>
+
+    <div class="projects">
+
+        <article class="project">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+                     alt="Концепт сайта кофейни">
+            </div>
+            <div class="project-info">
+                <div>
+                    <h3>COFFEE HOUSE</h3>
+                    <p data-ru="Концепт сайта кофейни"
+                       data-en="Coffee shop website concept">
+                       Концепт сайта кофейни
+                    </p>
+                </div>
+                <span>01</span>
+            </div>
+        </article>
+
+        <article class="project">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=900"
+                     alt="Концепт сайта салона красоты">
+            </div>
+            <div class="project-info">
+                <div>
+                    <h3>BEAUTY STUDIO</h3>
+                    <p data-ru="Концепт сайта салона"
+                       data-en="Beauty salon website concept">
+                       Концепт сайта салона
+                    </p>
+                </div>
+                <span>02</span>
+            </div>
+        </article>
+
+        <article class="project">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=900"
+                     alt="Концепт сайта компании">
+            </div>
+            <div class="project-info">
+                <div>
+                    <h3>BUSINESS SPACE</h3>
+                    <p data-ru="Корпоративный сайт"
+                       data-en="Corporate website concept">
+                       Корпоративный сайт
+                    </p>
+                </div>
+                <span>03</span>
+            </div>
+        </article>
+
+        <article class="project">
+            <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
+                     alt="Концепт IT-сайта">
+            </div>
+            <div class="project-info">
+                <div>
+                    <h3>DIGITAL SPACE</h3>
+                    <p data-ru="Сайт IT-компании"
+                       data-en="IT company website concept">
+                       Сайт IT-компании
+                    </p>
+                </div>
+                <span>04</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section id="about" class="reveal">
+    <div class="about">
+        <div>
+            <div class="section-label">03 / ABOUT US</div>
+            <h2 data-ru="Дизайн с идеей. Разработка с целью."
+                data-en="Design with purpose. Development with a goal.">
+                Дизайн с идеей. Разработка с целью.
+            </h2>
+        </div>
+
+        <div class="about-text">
+            <p data-ru="WebStudio — независимая веб-студия, которая помогает компаниям создавать современное присутствие в интернете."
+               data-en="WebStudio is an independent digital studio helping businesses build a modern online presence.">
+               WebStudio — независимая веб-студия, которая помогает компаниям создавать современное присутствие в интернете.
+            </p>
+
+            <p data-ru="Мы уделяем внимание каждой детали: от структуры и визуального оформления до удобства использования на телефонах и компьютерах."
+               data-en="We pay attention to every detail, from structure and visual design to usability on phones and computers.">
+               Мы уделяем внимание каждой детали: от структуры и визуального оформления до удобства использования на телефонах и компьютерах.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="prices" class="reveal">
+    <div class="section-top">
+        <div>
+            <div class="section-label">04 / INVESTMENT</div>
+            <h2 data-ru="Стоимость разработки" data-en="Project pricing">Стоимость разработки</h2>
+        </div>
+    </div>
+
+    <div class="prices">
+
+        <article class="price-card">
+            <h3>START</h3>
+            <div class="price">от 150 BYN</div>
+            <p data-ru="Одностраничный сайт для презентации компании или услуги."
+               data-en="A one-page website for a company or service.">
+               Одностраничный сайт для презентации компании или услуги.
+            </p>
+            <a href="#contact" data-ru="Выбрать" data-en="Choose">Выбрать</a>
+        </article>
+
+        <article class="price-card featured">
+            <h3>BUSINESS</h3>
+            <div class="price">от 300 BYN</div>
+            <p data-ru="Многостраничный сайт компании с разделами и формой заявки."
+               data-en="A multi-page company website with sections and an inquiry form.">
+               Многостраничный сайт компании с разделами и формой заявки.
+            </p>
+            <a href="#contact" data-ru="Выбрать" data-en="Choose">Выбрать</a>
+        </article>
+
+        <article class="price-card">
+            <h3>PRO</h3>
+            <div class="price">от 600 BYN</div>
+            <p data-ru="Индивидуальный проект с расширенным функционалом."
+               data-en="A custom project with extended functionality.">
+               Индивидуальный проект с расширенным функционалом.
+            </p>
+            <a href="#contact" data-ru="Выбрать" data-en="Choose">Выбрать</a>
+        </article>
+
+    </div>
+</section>
+
+<section id="contact" class="contact-section reveal">
+    <div class="contact-layout">
+
+        <div>
+            <div class="section-label">05 / LET'S TALK</div>
+            <h2 data-ru="Есть идея? Давайте обсудим."
+                data-en="Have an idea? Let's talk.">
+                Есть идея? Давайте обсудим.
+            </h2>
+
+            <p class="contact-description"
+               data-ru="Расскажи о своём проекте. Мы обсудим задачу и предложим подходящее решение."
+               data-en="Tell us about your project. We will discuss your goals and suggest a suitable solution.">
+               Расскажи о своём проекте. Мы обсудим задачу и предложим подходящее решение.
+            </p>
+        </div>
+
+        <form id="orderForm">
+
+            <input id="clientName" type="text"
+                   placeholder="Ваше имя" required maxlength="80">
+
+            <input id="clientContact" type="text"
+                   placeholder="Telegram или телефон" required maxlength="100">
+
+            <select id="clientService" required>
+                <option value="">Выберите тип сайта</option>
+                <option>Landing Page</option>
+                <option>Сайт компании</option>
+                <option>Интернет-магазин</option>
+                <option>Другое</option>
+            </select>
+
+            <textarea id="clientMessage"
+                      placeholder="Расскажите о вашем проекте..."
+                      maxlength="1500"></textarea>
+
+            <button type="submit"
+                    data-ru="Отправить заявку ↗"
+                    data-en="Send inquiry ↗">
+                Отправить заявку ↗
+            </button>
+
+            <p class="form-note" id="formNote">
+                После нажатия откроется Telegram с подготовленным сообщением.
+                Перед отправкой проверьте его и выберите получателя.
+            </p>
+
+        </form>
+
+    </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="container footer-inner">
+    <a class="logo" href="#home">WebStudio<span>.</span></a>
+
+    <p>© 2026 WebStudio. All rights reserved.</p>
+
+    <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+</footer>
+
+<script>
+
+// LANGUAGE SWITCH
+
+let currentLanguage = "ru";
+
+document.getElementById("language").addEventListener("click", function() {
+
+    currentLanguage = currentLanguage === "ru" ? "en" : "ru";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-ru]").forEach(element => {
+        element.innerHTML = element.dataset[currentLanguage];
+    });
+
+    this.textContent = currentLanguage === "ru" ? "EN" : "RU";
+
+    document.getElementById("clientName").placeholder =
+        currentLanguage === "ru" ? "Ваше имя" : "Your name";
+
+    document.getElementById("clientContact").placeholder =
+        currentLanguage === "ru" ? "Telegram или телефон" : "Telegram or phone";
+
+    document.getElementById("clientMessage").placeholder =
+        currentLanguage === "ru" ? "Расскажите о вашем проекте..." : "Tell us about your project...";
+
+    document.getElementById("formNote").textContent =
+        currentLanguage === "ru"
+        ? "После нажатия откроется Telegram с подготовленным сообщением. Перед отправкой проверьте его и выберите получателя."
+        : "Telegram will open with a prepared message. Check it and choose the recipient before sending.";
+
+});
+
+// TELEGRAM CONTACT FORM
+
+
+document.getElementById("orderForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = this.querySelector("button");
+    const note = document.getElementById("formNote");
+
+    const data = {
+        name: document.getElementById("clientName").value.trim(),
+        contact: document.getElementById("clientContact").value.trim(),
+        service: document.getElementById("clientService").value,
+        message: document.getElementById("clientMessage").value.trim()
+    };
+
+    if (!data.name || !data.contact || !data.service) {
+        alert("Заполните обязательные поля!");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Отправляем...";
+
+    try {
+        const response = await fetch("/api/order", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error);
+        }
+
+        note.textContent = "Заявка успешно отправлена!";
+        this.reset();
+
+    } catch (error) {
+        note.textContent = error.message || "Ошибка отправки заявки.";
+    } finally {
+        button.disabled = false;
+        button.textContent =
+            currentLanguage === "ru"
+            ? "Отправить заявку ↗"
+            : "Send inquiry ↗";
+    }
+});
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
