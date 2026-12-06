@@ -31,8 +31,6 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
-
-    def do_GET(self):
        
 def do_GET(self):
     allowed_files = {
