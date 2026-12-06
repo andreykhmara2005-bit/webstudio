@@ -8,11 +8,9 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# На Render данные будут браться из защищённых переменных.
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 CHAT_ID = os.environ.get("CHAT_ID", "")
 
-# Для локального запуска оставляем возможность использовать config.py.
 if not BOT_TOKEN or not CHAT_ID:
     try:
         from config import BOT_TOKEN as LOCAL_TOKEN, CHAT_ID as LOCAL_CHAT_ID
@@ -31,32 +29,34 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
-       
-def do_GET(self):
-    allowed_files = {
-        "/": ("index.html", "text/html; charset=utf-8"),
-        "/index.html": ("index.html", "text/html; charset=utf-8"),
-        "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
-    }
 
-    if self.path not in allowed_files:
-        self.send_error(404)
-        return
+    def do_GET(self):
+        pages = {
+            "/": ("index.html", "text/html; charset=utf-8"),
+            "/index.html": ("index.html", "text/html; charset=utf-8"),
+            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
+        }
 
-    filename, content_type = allowed_files[self.path]
-    file_path = BASE_DIR / filename
+        path = self.path.split("?")[0]
 
-    if not file_path.exists():
-        self.send_error(404)
-        return
+        if path not in pages:
+            self.send_error(404)
+            return
 
-    content = file_path.read_bytes()
+        filename, content_type = pages[path]
+        file_path = BASE_DIR / filename
 
-    self.send_response(200)
-    self.send_header("Content-Type", content_type)
-    self.send_header("Content-Length", str(len(content)))
-    self.end_headers()
-    self.wfile.write(content)
+        if not file_path.exists():
+            self.send_error(404)
+            return
+
+        content = file_path.read_bytes()
+
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
 
     def do_POST(self):
         if self.path != "/api/order":
