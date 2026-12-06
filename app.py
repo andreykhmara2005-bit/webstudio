@@ -32,7 +32,7 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):
+   
        
 def do_GET(self):
     allowed_files = {
