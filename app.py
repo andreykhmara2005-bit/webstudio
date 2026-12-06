@@ -33,18 +33,32 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path not in ("/", "/index.html"):
-            self.send_error(404)
-            return
+       
+def do_GET(self):
+    allowed_files = {
+        "/": ("index.html", "text/html; charset=utf-8"),
+        "/index.html": ("index.html", "text/html; charset=utf-8"),
+        "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
+    }
 
-        file_path = BASE_DIR / "index.html"
-        content = file_path.read_bytes()
+    if self.path not in allowed_files:
+        self.send_error(404)
+        return
 
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(content)))
-        self.end_headers()
-        self.wfile.write(content)
+    filename, content_type = allowed_files[self.path]
+    file_path = BASE_DIR / filename
+
+    if not file_path.exists():
+        self.send_error(404)
+        return
+
+    content = file_path.read_bytes()
+
+    self.send_response(200)
+    self.send_header("Content-Type", content_type)
+    self.send_header("Content-Length", str(len(content)))
+    self.end_headers()
+    self.wfile.write(content)
 
     def do_POST(self):
         if self.path != "/api/order":
