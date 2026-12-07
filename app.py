@@ -2,7 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 import json
 import os
 
@@ -34,10 +34,14 @@ class WebStudioServer(BaseHTTPRequestHandler):
         pages = {
             "/": ("index.html", "text/html; charset=utf-8"),
             "/index.html": ("index.html", "text/html; charset=utf-8"),
+            "/cafe.html": ("cafe.html", "text/html; charset=utf-8"),
+            "/restaurant.html": ("restaurant.html", "text/html; charset=utf-8"),
+            "/salon.html": ("salon.html", "text/html; charset=utf-8"),
+            "/sto.html": ("sto.html", "text/html; charset=utf-8"),
             "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
         }
 
-        path = self.path.split("?")[0]
+        path = urlsplit(self.path).path
 
         if path not in pages:
             self.send_error(404)
@@ -46,7 +50,7 @@ class WebStudioServer(BaseHTTPRequestHandler):
         filename, content_type = pages[path]
         file_path = BASE_DIR / filename
 
-        if not file_path.exists():
+        if not file_path.is_file():
             self.send_error(404)
             return
 
@@ -59,7 +63,7 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_POST(self):
-        if self.path != "/api/order":
+        if urlsplit(self.path).path != "/api/order":
             self.send_json(404, {"error": "Not found"})
             return
 
