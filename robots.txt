@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webstudio-uquz.onrender.com/sitemap.xml
