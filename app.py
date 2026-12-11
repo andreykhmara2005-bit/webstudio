@@ -38,7 +38,8 @@ class WebStudioServer(BaseHTTPRequestHandler):
             "/restaurant.html": ("restaurant.html", "text/html; charset=utf-8"),
             "/salon.html": ("salon.html", "text/html; charset=utf-8"),
             "/sto.html": ("sto.html", "text/html; charset=utf-8"),
-            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
+            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8"),
+            "/robots.txt": ("robots.txt", "text/plain; charset=utf-8")
         }
 
         path = urlsplit(self.path).path
