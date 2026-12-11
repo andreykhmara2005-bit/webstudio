@@ -20,6 +20,13 @@ if not BOT_TOKEN or not CHAT_ID:
         pass
 
 
+ROBOTS_TXT = """User-agent: *
+Allow: /
+
+Sitemap: https://webstudio-uquz.onrender.com/sitemap.xml
+"""
+
+
 class WebStudioServer(BaseHTTPRequestHandler):
 
     def send_json(self, status, data):
@@ -31,6 +38,22 @@ class WebStudioServer(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        path = urlsplit(self.path).path
+
+        # Robots.txt формируется прямо сервером
+        if path == "/robots.txt":
+            content = ROBOTS_TXT.encode("utf-8")
+
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                "text/plain; charset=utf-8"
+            )
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
         pages = {
             "/": ("index.html", "text/html; charset=utf-8"),
             "/index.html": ("index.html", "text/html; charset=utf-8"),
@@ -38,11 +61,8 @@ class WebStudioServer(BaseHTTPRequestHandler):
             "/restaurant.html": ("restaurant.html", "text/html; charset=utf-8"),
             "/salon.html": ("salon.html", "text/html; charset=utf-8"),
             "/sto.html": ("sto.html", "text/html; charset=utf-8"),
-            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8"),
-            "/robots.txt": ("robots.txt", "text/plain; charset=utf-8")
+            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8")
         }
-
-        path = urlsplit(self.path).path
 
         if path not in pages:
             self.send_error(404)
@@ -79,6 +99,10 @@ class WebStudioServer(BaseHTTPRequestHandler):
                 return
 
             data = json.loads(self.rfile.read(length))
+
+            if not isinstance(data, dict):
+                self.send_json(400, {"error": "Invalid request"})
+                return
 
             name = str(data.get("name", "")).strip()[:80]
             contact = str(data.get("contact", "")).strip()[:100]
