@@ -39,7 +39,15 @@ class WebStudioServer(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-
+        # Проверка доступности сайта для Cron-job.org
+        if path == "/ping":
+            content = b"OK"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
         # Robots.txt формируется прямо сервером
         if path == "/robots.txt":
             content = ROBOTS_TXT.encode("utf-8")
